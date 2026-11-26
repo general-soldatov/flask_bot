@@ -55,11 +55,11 @@ async def set_rate(message: Message, db: ManageVK, bot: Bot):
     await message.answer('Please, wait...')        
     text, no_data = await update_data_stepik(db)
     await message.answer(text)
-    for _id in no_data:
-        try:
-            await bot.send_message(_id, 'Ваш Stepik ID не прошёл верификацию. Попробуйте ввести ID снова.')
-        except Exception as e:
-            await message.answer(f"Письмо {_id} не отправлено: {e}")
+    # for _id in no_data:
+    #     try:
+    #         await bot.send_message(_id, 'Ваш Stepik ID не прошёл верификацию. Попробуйте ввести ID снова.')
+    #     except Exception as e:
+    #         await message.answer(f"Письмо {_id} не отправлено: {e}")
 
 # @rt.message(Mailer([ADMIN]))
 # def cmd_mailer(message: Message):

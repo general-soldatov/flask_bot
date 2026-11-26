@@ -93,6 +93,8 @@ async def update_data_stepik(db: ManageVK):
         for elem in data:
             flag = False
             student: Students = await db.get_info(elem.id)
+            if not isinstance(student, Students):
+                continue
             for user in grades[elem.course_id]:
                 if user['user_id'] == elem.stepik_id:
                     score = user['score']
