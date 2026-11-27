@@ -119,7 +119,8 @@ def get_profile(url_profile: str | None = None):
     profile.row()
     profile.add(Callback(label=lexicon.buttons['subject'], payload=CallbackPayload(source='profile', action='subject').model_dump_json()))
     profile.row()
-    profile.add(Callback(label=lexicon.buttons['stepik_id'], payload=CallbackPayload(source='stepik_id', action='stepik_id').model_dump_json()))
+    if url_profile:
+        profile.add(Callback(label=lexicon.buttons['stepik_id'], payload=CallbackPayload(source='stepik_id', action='stepik_id').model_dump_json()))
     return profile
 
 def set_answer(user_id: int, cmid: int):
