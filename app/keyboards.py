@@ -144,7 +144,7 @@ def get_tasks(tasks_lst: list, solve_task: list):
     tasks.add(Callback(label=lexicon.buttons['colab'], payload=CallbackPayload(source='colab_task', action='').model_dump_json()))
     return tasks
 
-def check_task(task_id: str, user_id: int, fullname: str, score: int = 8, colab: Optional[str] = None):
+def check_task(task_id: str, user_id: int, fullname: str, score: int = 10, colab: Optional[str] = None):
     check = InlineKeyboard()
     for i in range(1, score + 1):
         check.add(Callback(label=str(i), payload=CallbackPayload(**{'source': 'check_task',

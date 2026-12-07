@@ -33,10 +33,10 @@ contacts:
   tg: 'https://t.me/general_soldatov'
   stepik: "https://stepik.org/users/758257555/teach"
 tasks:
-  termex: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'A1', 'A2', 'A3', 'A4', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9']
-  phys: ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23']
+  termex: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'A1', 'A2', 'ST1', 'ST2', 'ST3', 'ST4', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9']
+  phys: ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'ST1', 'ST2', 'ST3', 'ST4', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23']
   code: null
-  percent: [5, 10, 15, 20, 30, 35, 40, 45, 50]
+  percent: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
 admin:
   dialog: https://vk.com/gim237718910/convo/{user_id}?cmid={cmid}&entrypoint=go_to_source_message&tab=all
 groups:
