@@ -55,9 +55,9 @@ class Scores(BaseModel):
         score = 0
         if step:
             score = step.score
-        tasks = sum_task(data.tasks) + _get_bonus(data.bonus)
+        tasks = sum_task(data.tasks) + _get_bonus(data.bonus) - int(data.fine)
         tasks += coeff[data.subject] * score
-        tasks = round(tasks * (1 + data.prize / 100), 1) - int(data.fine)
+        tasks = round(tasks * (1 + data.prize / 100), 1) 
         return tasks
 
     def get_mark(self, student: Students, step: Stepik):

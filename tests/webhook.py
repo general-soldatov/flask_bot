@@ -28,14 +28,19 @@ from site_app.functool import _get_bonus
 #     print(user)
 
 async def main():
-    step = StepikParser(service.stepik)
-    await step.get_token()
+#     step = StepikParser(service.stepik)
+#     await step.get_token()
+    db = ManageVK()
+
+    data = await db.get_all_student()
+    print(*data, sep='\n')
 
 if __name__ == "__main__":
-    # asyncio.run(main())
-    print(_get_bonus({0: 3, 1: 1, 2: 0}))
+    asyncio.run(main())
+    # print(_get_bonus({0: 3, 1: 1, 2: 0}))
 # load_dotenv()
 # data = dict(name = f"sast_name",
 #                         subject=lexicon.subject['phys'], web=WEB)
 
 # print(lexicon.users['profile'].format(**data))
+
