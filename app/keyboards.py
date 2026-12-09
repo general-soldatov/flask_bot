@@ -146,11 +146,11 @@ def get_tasks(tasks_lst: list, solve_task: list):
 
 def check_task(task_id: str, user_id: int, fullname: str, score: int = 10, colab: Optional[str] = None):
     check = InlineKeyboard()
-    for i in range(1, score + 1):
+    for i in range(3, score + 1):
         check.add(Callback(label=str(i), payload=CallbackPayload(**{'source': 'check_task',
                                                   'task_id': task_id, 'user_id': user_id,
                                                   'fullname': fullname, 'score': str(i), 'action': ''}).model_dump_json()))
-        if i % 5 == 0:
+        if (i-3) % 5 == 0:
             check.row()
     if colab:
         check.row()
