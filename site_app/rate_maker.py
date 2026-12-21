@@ -11,7 +11,7 @@ SCORES = "https://storage.yandexcloud.net/termex-bot/scores.json"
 
 class S3Manager:
     def __init__(self, bucket_name: str, s3_config: AWSConfig, session: AWSSession):
-        self.config = dict(s3_config.service_name,
+        self.config = dict(service_name = s3_config.service_name,
             endpoint_url=s3_config.endpoint_url,
             aws_access_key_id=session.access_key,
             aws_secret_access_key=session.secret_key)

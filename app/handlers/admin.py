@@ -55,10 +55,9 @@ async def set_rate(message: Message, db: ManageVK, bot: Bot):
     await message.answer('Please, wait...')        
     text, no_data = await update_data_stepik(db)
     text.sort()
-    for elem in range(0, len(text), 15):
+    for elem in range(0, len(text) - 15, 15):
         text_data = '\n'.join(text[elem:elem+15])
         await message.answer(text_data)
-        i = elem
     for _id, step, subject in no_data:
         try:
             text_user = f"Ваш Stepik ID не прошёл верификацию.\nВаш ID в базе: {step}\nОтправьте ссылку на ваш профиль в виде: `https://stepik.org/users/758257555/profile`. Попробуйте ввести ID снова."
