@@ -9,13 +9,13 @@ TERMEX = "https://storage.yandexcloud.net/termex-bot/json/contingent.json"
 SCORES = "https://storage.yandexcloud.net/termex-bot/scores.json"
 
 
-def get_rates_list(directs: Dict[str, dict]):
+async def get_rates_list(directs: Dict[str, dict]):
     RATE_ADMIN = []
 
     for bucket, profiles in directs.items():
         for profile in profiles.keys():
             try:
-                rate = get_rate(profile, f'{bucket}-bot')
+                rate = await get_rate(profile, f'{bucket}-bot')
                 RATE_ADMIN.append(rate)
             except Exception as e:
                 print("No such key", e)
@@ -27,7 +27,7 @@ async def get_profile(data: Students, step: Stepik) -> Dict[str, Union[str, int,
     scores = await Scores.model_construct(SCORES)
     mark = scores.get_mark(data, step)
     rater = await get_range(mark["rate"])
-    RATE_ADMIN = get_rates_list(scores.students)
+    RATE_ADMIN = await get_rates_list(scores.students)
     rate_list = []
     if RATE_ADMIN:
         if data.profile == "Преподаватель" or data.profile == "Тестировщик":

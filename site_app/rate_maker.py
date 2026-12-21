@@ -34,9 +34,9 @@ class S3Manager:
                 Body=body
             )
 
-def get_rate(profile: str, bucket_name: str):
+async def get_rate(profile: str, bucket_name: str):
     s3 = S3Manager(bucket_name, s3_config, session)
-    data = s3.get_str_object(f'rate/{profile}.json')
+    data = await s3.get_str_object(f'rate/{profile}.json')
     return json.loads(data)[:10]
 
 
@@ -72,7 +72,7 @@ async def maker(users: list, subject: str, stepik: list):
                 item['rate'] = i
                 data_json.append(item)
             data = json.dumps(data_json, ensure_ascii=False, indent=4)
-            s3.put_object(body=data, name_file=f'rate/{profile}.json')
+            await s3.put_object(body=data, name_file=f'rate/{profile}.json')
             message.append(f'File {profile}.json is created!')
 
     except Exception as e:
