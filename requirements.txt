@@ -6,12 +6,16 @@ aiosignal==1.4.0
 aiovk==4.1.0
 annotated-doc==0.0.5
 annotated-types==0.8.0
-aiovkbot=0.1.0
+aiovkbot==0.1.0
 anyio==4.15.1
 attrs==26.1.0
 blinker==1.9.0
 boto-orm==0.0.6
-botocore==1.35.51
+botocore==1.40.61
+aioboto3==15.5.0
+aiobotocore==2.25.1
+aioitertools==0.13.0
+boto3==1.40.61
 certifi==2026.7.22
 cffi==2.1.1
 charset-normalizer==3.5.2
@@ -59,3 +63,6 @@ yandexcloud==0.412.0
 yarl==1.25.1
 ydb==3.33.2
 ydb[yc]
+multidict==6.9.1
+s3transfer==0.14.0
+wrapt==1.17.3

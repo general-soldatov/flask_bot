@@ -1,12 +1,38 @@
 import json
 import time
+import aioboto3
 from .functool import Scores
-from boto_orm.s3_manager import S3Manager
+from boto_orm.s3_manager import AWSConfig, AWSSession
 
 from app.config.config import s3_config, session
 from app.ydb_connect import ManageVK, Students
 
 SCORES = "https://storage.yandexcloud.net/termex-bot/scores.json"
+
+class S3Manager:
+    def __init__(self, bucket_name: str, s3_config: AWSConfig, session: AWSSession):
+        self.config = dict(s3_config.service_name,
+            endpoint_url=s3_config.endpoint_url,
+            aws_access_key_id=session.access_key,
+            aws_secret_access_key=session.secret_key)
+        self.bucket_name = bucket_name
+
+    async def get_str_object(self, path):
+        session = aioboto3.Session()
+        async with session.client(**self.config) as s3:
+            response = await s3.get_object(Bucket=self.bucket_name, Key=path)
+            # Чтение тела ответа тоже асинхронное
+            data = await response["Body"].read()
+            return data
+
+    async def put_object(self, body, name_file):
+        session = aioboto3.Session()
+        async with session.client(**self.config) as s3:
+            await s3.put_object(
+                Bucket=self.bucket_name,
+                Key=name_file,
+                Body=body
+            )
 
 def get_rate(profile: str, bucket_name: str):
     s3 = S3Manager(bucket_name, s3_config, session)
