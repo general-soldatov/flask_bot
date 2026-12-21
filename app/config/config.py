@@ -2,7 +2,15 @@ import os
 import yaml
 from pydantic import BaseModel
 from typing import Dict, List, Optional, Union
-from boto_orm.models.config import AWSConfig, AWSSession
+
+class AWSSession(BaseModel):
+    access_key: str
+    secret_key: str
+
+class AWSConfig(BaseModel):
+    service_name: str
+    endpoint_url: str
+    region_name: str
 
 
 VK_TOKEN = os.getenv('ACCESS_KEY')

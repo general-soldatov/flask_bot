@@ -2,9 +2,9 @@ import json
 import time
 import aioboto3
 from .functool import Scores
-from boto_orm.s3_manager import AWSConfig, AWSSession
+# from boto_orm.s3_manager import AWSConfig, AWSSession
 
-from app.config.config import s3_config, session
+from app.config.config import s3_config, session, AWSConfig, AWSSession
 from app.ydb_connect import ManageVK, Students
 
 SCORES = "https://storage.yandexcloud.net/termex-bot/scores.json"
