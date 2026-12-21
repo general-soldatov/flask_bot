@@ -86,7 +86,7 @@ async def update_data_stepik(db: ManageVK):
     await stepik.get_token()
     not_search = []
     grades = {}
-    text = ''
+    text = []
     try:
         grades[287410] = await stepik.get_enrollments(287410)
         grades[278225] = await stepik.get_enrollments(278225)
@@ -98,13 +98,13 @@ async def update_data_stepik(db: ManageVK):
             for user in grades[elem.course_id]:
                 if user['user_id'] == elem.stepik_id:
                     score = user['score']
-                    text += f'{student.full_name} | {score}\n'
+                    text.append(f'{student.full_name} | {score}')
                     await db.update_score_stepik(student.id, score)
                     flag = True
                     break
             if not flag:
-                text += f'{student.full_name} | {elem.stepik_id} | no data\n'
+                text.append(f'{student.full_name} | {elem.stepik_id} | no data')
                 not_search.append(student.id)
         return text, not_search
     except Exception as e:
-        return e, not_search
+        return [e], not_search
