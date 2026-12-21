@@ -37,7 +37,8 @@ async def set_task(event: MessageEventObject, db: ManageVK, bot: Bot):
         task = event.payload_model.action
         await event.edit_message(lexicon.students['task_call'].format(task=task))
         await bot.send_message(peer_id=ADMIN, message=lexicon.admin['task'].format(name=user.full_name,
-                                                                         task=task, subject=lexicon.subject[user.subject]),
+                                                                         task=task, subject=lexicon.subject[user.subject],
+                                                                         group=f"{user.profile}-{user.group_id}"),
                                     keyboard=key.check_task(task, event.user_id, user.full_name).as_markup())
     else:
         await event.edit_message(lexicon.users['permission_denied'])
@@ -48,7 +49,8 @@ async def set_task(event: MessageEventObject, db: ManageVK, bot: Bot):
     if isinstance(user, Students):
         await event.edit_message(lexicon.students['percent_call'])
         await bot.send_message(peer_id=ADMIN, message=lexicon.admin['percent_call'].format(name=user.full_name,
-                                                                         subject=lexicon.subject[user.subject]),
+                                                                         subject=lexicon.subject[user.subject],
+                                                                         group=f"{user.profile}-{user.group_id}"),
                                     keyboard=key.check_percent(event.user_id, user.full_name).as_markup())
     else:
         await event.edit_message(lexicon.users['permission_denied'])
