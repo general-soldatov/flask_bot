@@ -6,7 +6,7 @@ aiosignal==1.4.0
 aiovk==4.1.0
 annotated-doc==0.0.5
 annotated-types==0.8.0
-aiovkbot-0.1.0
+aiovkbot=0.1.0
 anyio==4.15.1
 attrs==26.1.0
 blinker==1.9.0
