@@ -56,7 +56,7 @@ async def set_rate(message: Message, db: ManageVK, bot: Bot):
     text, no_data = await update_data_stepik(db)
     text.sort()
     i = 0
-    for elem in range(0, len(text), 10):
+    for elem in range(0, len(text), 15):
         text_data = '\n'.join(text[i:elem])
         await message.answer(text_data)
         i = elem
