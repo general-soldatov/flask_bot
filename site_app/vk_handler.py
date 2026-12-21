@@ -33,7 +33,7 @@ async def get_profile(data: Students, step: Stepik) -> Dict[str, Union[str, int,
         if data.profile == "Преподаватель" or data.profile == "Тестировщик":
             rate_list = RATE_ADMIN
         elif data.profile in scores.students[data.subject]:
-            rate_list = [get_rate(data.profile, f'{data.subject}-bot')]
+            rate_list = [await get_rate(data.profile, f'{data.subject}-bot')]
     step_score = 0
     if step:
         step_score = step.score
