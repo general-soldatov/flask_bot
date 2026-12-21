@@ -104,7 +104,7 @@ async def update_data_stepik(db: ManageVK):
                     break
             if not flag:
                 text.append(f'{student.full_name} | {elem.stepik_id} | no data')
-                not_search.append(student.id)
+                not_search.append(tuple(student.id, elem.stepik_id, student.subject))
         return text, not_search
     except Exception as e:
         return [e], not_search
